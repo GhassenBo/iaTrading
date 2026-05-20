@@ -1,0 +1,64 @@
+spring:
+  application:
+    name: crypto-ai-analyst
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/crypto_ai}
+    username: ${SPRING_DATASOURCE_USERNAME:crypto}
+    password: ${SPRING_DATASOURCE_PASSWORD:changeme}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      data-source-properties:
+        stringtype: unspecified
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: false
+        jdbc:
+          time_zone: UTC
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+  security:
+    user:
+      name: ${APP_USERNAME:ghassen}
+      password: ${APP_PASSWORD:changeme}
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.ghassen.cryptoai: DEBUG
+    org.springframework.security: WARN
+
+app:
+  anthropic:
+    api-key: ${ANTHROPIC_API_KEY:}
+    model-agent: ${ANTHROPIC_MODEL_AGENT:claude-sonnet-4-6}
+    model-light: ${ANTHROPIC_MODEL_LIGHT:claude-haiku-4-5-20251001}
+  telegram:
+    bot-token: ${TELEGRAM_BOT_TOKEN:}
+    bot-username: ${TELEGRAM_BOT_USERNAME:CryptoAiBot}
+    allowed-chat-id: ${TELEGRAM_ALLOWED_CHAT_ID:0}
+  symbols: ${SYMBOLS:BTCUSDT,ETHUSDT}
+  agent-interval-minutes: ${AGENT_INTERVAL_MINUTES:15}
+  detector-interval-seconds: ${DETECTOR_INTERVAL_SECONDS:90}
