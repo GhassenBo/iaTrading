@@ -37,6 +37,12 @@ export function Dashboard() {
     refetchInterval: 30_000,
   });
 
+  const btcFlowQuery = useQuery({
+    queryKey: ['onchain-flows', 'BTCUSDT'],
+    queryFn: () => Api.onchain.flows('BTCUSDT', 1),
+    refetchInterval: 120_000,
+  });
+
   const liveCandle = useSse<Candle>('candles', 'candle');
   const liveOpinion = useSse<Opinion>('opinions', 'opinion');
 
@@ -97,6 +103,22 @@ export function Dashboard() {
           </Card>
         </div>
       </div>
+
+      <Card title="On-chain Pulse (1h)">
+        {btcFlowQuery.data ? (
+          <div className="space-y-1 text-sm">
+            <div className="flex justify-between">
+              <span className="text-gray-400">BTC Exchange Netflow</span>
+              <span className={btcFlowQuery.data.netflowUsd > 0 ? 'text-red-400' : 'text-green-400'}>
+                {btcFlowQuery.data.netflowUsd > 0 ? '+' : ''}{(btcFlowQuery.data.netflowUsd / 1e6).toFixed(1)}M USD
+              </span>
+            </div>
+            <p className="text-xs text-gray-500">
+              {btcFlowQuery.data.netflowUsd > 0 ? '▲ Net inflow (bearish pressure)' : '▼ Net outflow (bullish signal)'}
+            </p>
+          </div>
+        ) : <Spinner size={16} />}
+      </Card>
 
       <Card title={`Recent alerts on ${selectedSymbol}`}>
         {(alertsQuery.data?.length ?? 0) === 0 ? (

@@ -6,6 +6,7 @@ import { Positions } from './pages/Positions';
 import { Opinions } from './pages/Opinions';
 import { Alerts } from './pages/Alerts';
 import { News } from './pages/News';
+import { Onchain } from './pages/OnchainPage';
 import { Settings } from './pages/Settings';
 
 export function App() {
@@ -22,6 +23,7 @@ export function App() {
             <Route path="/opinions" element={<Opinions />} />
             <Route path="/alerts" element={<Alerts />} />
             <Route path="/news" element={<News />} />
+            <Route path="/onchain" element={<Onchain />} />
             <Route path="/settings" element={<Settings />} />
             <Route path="*" element={<Navigate to="/dashboard" replace />} />
           </Routes>

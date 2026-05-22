@@ -1,6 +1,7 @@
 import axios from 'axios';
 import type {
-  AlertLog, Candle, FearGreed, NewsItem, Opinion, PortfolioSnapshot, Position,
+  AlertLog, Candle, ExchangeFlow, FearGreed, MempoolState, NewsItem, Opinion,
+  PortfolioSnapshot, Position, StablecoinFlow, TrackedWallet, WhaleTransaction,
 } from './types';
 
 const auth = btoa('ghassen:changeme');
@@ -44,4 +45,15 @@ export const Api = {
   news: (limit = 50, hours = 48) =>
     api.get<NewsItem[]>('/news', { params: { limit, hours } }).then(r => r.data),
   fearGreed: () => api.get<FearGreed>('/fear-greed').then(r => r.data),
+
+  onchain: {
+    watchlist: () => api.get<TrackedWallet[]>('/onchain/watchlist').then(r => r.data),
+    flows: (symbol: string, hours = 24) =>
+      api.get<ExchangeFlow>('/onchain/flows', { params: { symbol, hours } }).then(r => r.data),
+    whales: (hours = 24, minUsd = 5_000_000) =>
+      api.get<WhaleTransaction[]>('/onchain/whales', { params: { hours, minUsd } }).then(r => r.data),
+    stablecoin: (hours = 24) =>
+      api.get<StablecoinFlow>('/onchain/stablecoin', { params: { hours } }).then(r => r.data),
+    mempool: () => api.get<MempoolState>('/onchain/mempool').then(r => r.data),
+  },
 };

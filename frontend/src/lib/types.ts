@@ -118,3 +118,49 @@ export interface FearGreed {
   fetchedAt: string | null;
   history: FearGreedHistoryPoint[];
 }
+
+export interface TrackedWallet {
+  id: number;
+  address: string;
+  chain: string;
+  label: string;
+  entity: string;
+  category: string;
+  lastBalance: number | null;
+  lastCheckedAt: string | null;
+  active: boolean;
+}
+
+export interface WhaleTransaction {
+  id: number;
+  txHash: string;
+  chain: string;
+  symbol: string;
+  amountNative: number;
+  amountUsd: number;
+  fromLabel: string | null;
+  toLabel: string | null;
+  category: string;
+  observedAt: string;
+}
+
+export interface ExchangeFlow {
+  symbol: string;
+  hours: number;
+  inflowUsd: number;
+  outflowUsd: number;
+  netflowUsd: number;
+  byExchange: { name: string; netflowUsd: number }[];
+}
+
+export interface StablecoinFlow {
+  usdtSupplyChange: number;
+  usdcSupplyChange: number;
+  totalChange: number;
+  hours: number;
+}
+
+export interface MempoolState {
+  pendingCount: number;
+  pendingTotalBtc: number;
+}

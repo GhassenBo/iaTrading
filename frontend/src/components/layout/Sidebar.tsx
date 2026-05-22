@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, Briefcase, Brain, Bell, Newspaper, Settings, Activity } from 'lucide-react';
+import { LayoutDashboard, Briefcase, Brain, Bell, Newspaper, Link2, Settings, Activity } from 'lucide-react';
 import { cn } from '../../lib/utils';
 
 const nav = [
@@ -8,6 +8,7 @@ const nav = [
   { to: '/opinions', label: 'Opinions', icon: Brain },
   { to: '/alerts', label: 'Alerts', icon: Bell },
   { to: '/news', label: 'News', icon: Newspaper },
+  { to: '/onchain', label: 'On-chain', icon: Link2 },
   { to: '/settings', label: 'Settings', icon: Settings },
 ];
 
