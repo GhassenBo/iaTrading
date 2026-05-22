@@ -77,6 +77,14 @@
             <groupId>org.telegram</groupId>
             <artifactId>telegrambots</artifactId>
             <version>${telegrambots.version}</version>
+            <exclusions>
+                <!-- Pulls the obsolete javax.xml.bind Jackson module; breaks
+                     Jackson findAndRegisterModules() on Java 21 (Jakarta only). -->
+                <exclusion>
+                    <groupId>com.fasterxml.jackson.module</groupId>
+                    <artifactId>jackson-module-jaxb-annotations</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
 
         <!-- Utilities -->

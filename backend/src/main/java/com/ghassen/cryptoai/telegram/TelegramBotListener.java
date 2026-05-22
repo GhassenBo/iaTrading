@@ -59,8 +59,8 @@ public class TelegramBotListener extends TelegramLongPollingBot {
         try {
             if (!update.hasMessage() || !update.getMessage().hasText()) return;
             long chatId = update.getMessage().getChatId();
-            long allowed = props.getTelegram().getAllowedChatId();
-            if (allowed != 0 && chatId != allowed) {
+            Long allowed = props.getTelegram().getAllowedChatId();
+            if (allowed != null && allowed != 0 && chatId != allowed) {
                 log.warn("Unauthorized chat {} ignored", chatId);
                 return;
             }

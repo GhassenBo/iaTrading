@@ -21,7 +21,7 @@ public class WebConfig {
     }
 
     @Bean
-    public WebClient binanceRestClient() {
+    public WebClient binanceRestWebClient() {
         return WebClient.builder()
                 .baseUrl("https://api.binance.com")
                 .codecs(c -> c.defaultCodecs().maxInMemorySize(16 * 1024 * 1024))

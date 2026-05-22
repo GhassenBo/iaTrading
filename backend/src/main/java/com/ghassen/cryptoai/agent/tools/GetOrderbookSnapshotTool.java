@@ -17,7 +17,7 @@ import java.time.Duration;
 @RequiredArgsConstructor
 public class GetOrderbookSnapshotTool implements AgentTool {
 
-    private final WebClient binanceRestClient;
+    private final WebClient binanceRestWebClient;
     private final ObjectMapper mapper;
 
     @Override public String name() { return "get_orderbook_snapshot"; }
@@ -31,7 +31,7 @@ public class GetOrderbookSnapshotTool implements AgentTool {
     @Override public String execute(JsonNode input) {
         try {
             String symbol = input.get("symbol").asText().toUpperCase();
-            JsonNode resp = binanceRestClient.get()
+            JsonNode resp = binanceRestWebClient.get()
                     .uri(u -> u.path("/api/v3/depth").queryParam("symbol", symbol)
                             .queryParam("limit", 20).build())
                     .retrieve().bodyToMono(JsonNode.class)

@@ -18,7 +18,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class BinanceRestClient {
 
-    private final WebClient binanceRestClient;
+    private final WebClient binanceRestWebClient;
 
     /**
      * Fetch historical klines from Binance REST.
@@ -26,7 +26,7 @@ public class BinanceRestClient {
      */
     public List<Candle> fetchKlines(String symbol, String timeframe, int limit) {
         try {
-            List<List<Object>> raw = binanceRestClient.get()
+            List<List<Object>> raw = binanceRestWebClient.get()
                     .uri(uriBuilder -> uriBuilder.path("/api/v3/klines")
                             .queryParam("symbol", symbol.toUpperCase())
                             .queryParam("interval", timeframe)

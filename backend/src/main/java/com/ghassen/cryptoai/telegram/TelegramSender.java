@@ -16,12 +16,13 @@ public class TelegramSender {
     private final OutboundQueue outboundQueue;
 
     public boolean sendMessage(String body) {
-        if (props.getTelegram().getAllowedChatId() == 0) {
+        Long allowedChatId = props.getTelegram().getAllowedChatId();
+        if (allowedChatId == null || allowedChatId == 0) {
             log.warn("Cannot send Telegram - allowed chat id not configured");
             return false;
         }
         SendMessage msg = new SendMessage();
-        msg.setChatId(String.valueOf(props.getTelegram().getAllowedChatId()));
+        msg.setChatId(String.valueOf(allowedChatId));
         msg.setText(body);
         msg.disableWebPagePreview();
         return outboundQueue.send(msg);

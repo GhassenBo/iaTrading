@@ -27,6 +27,6 @@ public class AppProperties {
     public static class Telegram {
         private String botToken;
         private String botUsername;
-        private long allowedChatId;
+        private Long allowedChatId;
     }
 }
