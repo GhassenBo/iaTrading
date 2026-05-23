@@ -4,6 +4,7 @@ import com.ghassen.cryptoai.domain.Candle;
 import com.ghassen.cryptoai.domain.NewsItem;
 import com.ghassen.cryptoai.domain.Position;
 import com.ghassen.cryptoai.indicators.IndicatorSnapshot;
+import com.ghassen.cryptoai.onchain.OnchainContext;
 import lombok.Builder;
 import lombok.Data;
 
@@ -21,4 +22,5 @@ public class MarketContext {
     private List<Position> openPositions;
     private List<NewsItem> recentNews;
     private BigDecimal fundingRate;
+    private OnchainContext onchainContext;
 }

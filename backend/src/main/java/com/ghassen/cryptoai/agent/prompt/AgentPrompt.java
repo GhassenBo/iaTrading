@@ -39,6 +39,13 @@ public final class AgentPrompt {
             - "action" : il y a un élément matériellement actionnable maintenant (position en
               danger, opportunité claire, niveau critique atteint)
 
+            ## Données on-chain
+
+            Pour tout horizon supérieur à `scalp`, tu DOIS consulter au moins `get_exchange_flows`,
+            `get_stablecoin_flow` et `get_recent_whale_movements` avant de produire ton avis.
+            Si un signal on-chain fort contredit un signal technique (ex. RSI surachat mais accumulation
+            whale claire), tu dois pondérer en faveur du signal on-chain et l'expliciter dans ton reasoning.
+
             ## Format de sortie
 
             Ta sortie finale est UNIQUEMENT le JSON correspondant au schéma ci-dessous,

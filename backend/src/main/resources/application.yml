@@ -62,3 +62,10 @@ app:
   symbols: ${SYMBOLS:BTCUSDT,ETHUSDT}
   agent-interval-minutes: ${AGENT_INTERVAL_MINUTES:15}
   detector-interval-seconds: ${DETECTOR_INTERVAL_SECONDS:90}
+  onchain:
+    etherscan-api-key: ${ETHERSCAN_API_KEY:}
+
+onchain:
+  wallet-poll-interval-ms: ${ONCHAIN_WALLET_POLL_INTERVAL_MS:300000}
+  stablecoin-interval-ms: ${ONCHAIN_STABLECOIN_INTERVAL_MS:900000}
+  mempool-interval-ms: ${ONCHAIN_MEMPOOL_INTERVAL_MS:120000}

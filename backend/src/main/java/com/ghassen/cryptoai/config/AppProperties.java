@@ -29,4 +29,18 @@ public class AppProperties {
         private String botUsername;
         private Long allowedChatId;
     }
+
+    @Data
+    public static class Onchain {
+        private String etherscanApiKey = "";
+        private long walletMovementMinUsd = 5_000_000;
+        private long netflowThresholdBtcUsd = 50_000_000;
+        private long netflowThresholdEthUsd = 20_000_000;
+        private long stablecoinToExchangeThresholdUsd = 100_000_000;
+        private long walletPollIntervalMs = 300_000;
+        private long stablecoinIntervalMs = 900_000;
+        private long mempoolIntervalMs = 120_000;
+    }
+
+    private Onchain onchain = new Onchain();
 }

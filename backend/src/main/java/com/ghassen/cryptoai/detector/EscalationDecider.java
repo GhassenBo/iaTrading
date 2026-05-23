@@ -22,6 +22,10 @@ public class EscalationDecider {
             "PriceApproachesPositionLevel", "PriceApproachesEntryLevel"
     );
 
+    private static final List<String> HIGH_ONCHAIN_RULES = List.of(
+            "LargeExchangeInflow", "StablecoinTreasuryToExchange"
+    );
+
     private final OpinionRepository opinionRepository;
 
     public boolean shouldEscalate(String symbol, List<OpportunitySignal> signals) {
@@ -30,8 +34,11 @@ public class EscalationDecider {
         boolean hasHighPositionRule = signals.stream()
                 .anyMatch(s -> POSITION_RULES.contains(s.ruleName())
                         && s.strength() == SignalStrength.HIGH);
+        boolean hasHighOnchainRule = signals.stream()
+                .anyMatch(s -> HIGH_ONCHAIN_RULES.contains(s.ruleName())
+                        && s.strength() == SignalStrength.HIGH);
 
-        if (score < SCORE_THRESHOLD && !hasHighPositionRule) return false;
+        if (score < SCORE_THRESHOLD && !hasHighPositionRule && !hasHighOnchainRule) return false;
 
         Optional<Opinion> recent = opinionRepository.findTopBySymbolOrderByCreatedAtDesc(symbol);
         if (recent.isPresent()) {

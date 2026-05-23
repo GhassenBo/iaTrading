@@ -8,6 +8,7 @@ import com.ghassen.cryptoai.indicators.IndicatorSnapshot;
 import com.ghassen.cryptoai.marketdata.CandleService;
 import com.ghassen.cryptoai.news.FundingRateService;
 import com.ghassen.cryptoai.news.NewsAggregatorService;
+import com.ghassen.cryptoai.onchain.OnchainMetricService;
 import com.ghassen.cryptoai.positions.PositionService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -39,6 +40,7 @@ public class OpportunityDetectorScheduler {
     private final NewsAggregatorService newsService;
     private final FundingRateService fundingRateService;
     private final AppProperties props;
+    private final OnchainMetricService onchainMetricService;
 
     @Scheduled(initialDelay = 60_000, fixedDelayString = "#{${app.detector-interval-seconds:90} * 1000}")
     public void evaluateAll() {
@@ -109,6 +111,7 @@ public class OpportunityDetectorScheduler {
                 .openPositions(positionService.getOpenPositionsForSymbol(symbol))
                 .recentNews(newsService.getRecent(Instant.now().minus(Duration.ofHours(2))))
                 .fundingRate(funding.orElse(null))
+                .onchainContext(onchainMetricService.buildOnchainContext(symbol))
                 .build();
     }
 
